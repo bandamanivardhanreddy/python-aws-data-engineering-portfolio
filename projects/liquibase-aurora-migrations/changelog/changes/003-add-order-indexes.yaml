@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-add-order-indexes
+      author: portfolio
+      changes:
+        - createIndex:
+            tableName: orders
+            indexName: idx_orders_customer_id
+            columns:
+              - column:
+                  name: customer_id
+        - createIndex:
+            tableName: orders
+            indexName: idx_orders_created_at
+            columns:
+              - column:
+                  name: created_at
+      rollback:
+        - dropIndex:
+            tableName: orders
+            indexName: idx_orders_created_at
+        - dropIndex:
+            tableName: orders
+            indexName: idx_orders_customer_id

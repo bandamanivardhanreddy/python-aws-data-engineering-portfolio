@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: changelog/changes/001-create-customer-table.yaml
+  - include:
+      file: changelog/changes/002-create-order-table.yaml
+  - include:
+      file: changelog/changes/003-add-order-indexes.yaml
+  - include:
+      file: changelog/changes/004-seed-reference-data.yaml

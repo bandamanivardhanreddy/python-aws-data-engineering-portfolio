@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-seed-reference-data
+      author: portfolio
+      context: seed
+      changes:
+        - createTable:
+            tableName: order_status_reference
+            columns:
+              - column:
+                  name: status_code
+                  type: varchar(30)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+        - insert:
+            tableName: order_status_reference
+            columns:
+              - column:
+                  name: status_code
+                  value: CREATED
+              - column:
+                  name: description
+                  value: Order was created
+        - insert:
+            tableName: order_status_reference
+            columns:
+              - column:
+                  name: status_code
+                  value: COMPLETED
+              - column:
+                  name: description
+                  value: Order was completed
+      rollback:
+        - dropTable:
+            tableName: order_status_reference
