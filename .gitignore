@@ -12,3 +12,4 @@ build/
 .sparkStaging/
 output/
 target/
+.venv/
